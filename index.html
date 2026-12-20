@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas Analytics · Painel de vendas</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark">A</span><span>Atlas <b>Analytics</b></span></div>
+  <span class="live"><i></i> Dados demonstrativos</span>
+  <button id="theme" title="Alternar tema" aria-label="Alternar tema">◐</button>
+</header>
+<main>
+  <div class="eyebrow">VISÃO GERAL / COMERCIAL</div>
+  <section class="intro">
+    <div><h1>Painel de vendas</h1><p>Explore o desempenho comercial em uma única visão.</p></div>
+    <button id="export" class="primary">↓ Exportar CSV</button>
+  </section>
+  <section class="filters" aria-label="Filtros">
+    <label>Período <select id="period"><option value="12">Últimos 12 meses</option><option value="6">Últimos 6 meses</option><option value="3">Últimos 3 meses</option></select></label>
+    <label>Região <select id="region"><option value="all">Todas as regiões</option><option>Sudeste</option><option>Sul</option><option>Nordeste</option><option>Centro-Oeste</option><option>Norte</option></select></label>
+    <button id="reset">↺ Limpar filtros</button>
+  </section>
+  <section id="kpis" class="kpis" aria-label="Indicadores"></section>
+  <section class="grid">
+    <article class="card wide"><div class="cardhead"><div><span class="tag">EVOLUÇÃO</span><h2>Receita ao longo do tempo</h2></div><span class="legend"><i style="--c:var(--accent)"></i> Receita <i style="--c:var(--mutedline)"></i> Meta</span></div><div id="trend" class="plot"></div></article>
+    <article class="card"><div class="cardhead"><div><span class="tag">DISTRIBUIÇÃO</span><h2>Receita por categoria</h2></div></div><div id="donut"></div></article>
+    <article class="card"><div class="cardhead"><div><span class="tag">COMPARAÇÃO</span><h2>Vendas por região</h2></div></div><div id="regions" class="plot"></div></article>
+    <article class="card"><div class="cardhead"><div><span class="tag">VOLUME</span><h2>Pedidos mensais</h2></div></div><div id="orders" class="plot"></div></article>
+    <article class="card"><div class="cardhead"><div><span class="tag">EFICIÊNCIA</span><h2>Margem por categoria</h2></div></div><div id="margin" class="plot"></div></article>
+    <article class="card"><div class="cardhead"><div><span class="tag">CANAIS</span><h2>Participação dos canais</h2></div></div><div id="channels" class="plot"></div></article>
+    <article class="card wide"><div class="cardhead"><div><span class="tag">RELAÇÃO</span><h2>Ticket médio e volume</h2></div><span class="legend"><i style="--c:var(--accent)"></i> Um ponto por mês</span></div><div id="scatter" class="plot"></div></article>
+    <article class="card wide"><div class="cardhead"><div><span class="tag">INTENSIDADE</span><h2>Receita por categoria e mês</h2></div></div><div id="heat" class="plot"></div><div class="sub">Tons mais fortes indicam maior receita.</div></article>
+  </section>
+  <section class="card tablecard"><div class="cardhead"><div><span class="tag">DETALHAMENTO</span><h2>Resumo mensal</h2></div></div><div class="scroll"><table><thead><tr><th>Mês</th><th>Receita</th><th>Meta</th><th>Pedidos</th><th>Ticket médio</th><th>Meta atingida</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+  <footer>Atlas Analytics · Projeto demonstrativo · Valores fictícios em reais (BRL)</footer>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script src="app.js"></script>
+</body></html>
