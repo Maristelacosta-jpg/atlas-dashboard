@@ -8,9 +8,9 @@ Dashboard interativo de vendas com oito gráficos e dados fictícios de janeiro 
 
 ## Abrir o dashboard
 
-[Abrir no GitHub Pages](https://maristelacosta-jpg.github.io/atlas-dashboard/) após a ativação do Pages.
+[Abrir no GitHub Pages](https://maristelacosta-jpg.github.io/atlas-dashboard/).
 
-Também é possível abrir `index.html` diretamente em um navegador moderno. Mantenha `style.css` e `app.js` na mesma pasta. Não é necessário instalar bibliotecas.
+O dashboard também abre diretamente em `index.html`. Para instalação e modo offline, use o site HTTPS ou um servidor em `localhost`.
 
 ## Recursos
 
@@ -22,7 +22,7 @@ Também é possível abrir `index.html` diretamente em um navegador moderno. Man
 
 ## Publicação
 
-Em **Settings → Pages → Build and deployment → Source**, selecione **GitHub Actions**. O fluxo `pages.yml` verifica o JavaScript e os gráficos e publica o site a cada alteração na branch `main`. A execução e o endereço publicado aparecem em [Actions](https://github.com/Maristelacosta-jpg/atlas-dashboard/actions).
+O fluxo `pages.yml` verifica os gráficos e o aplicativo e publica o site a cada alteração na branch `main`. A origem do Pages está configurada como **GitHub Actions**. A execução e o endereço publicado aparecem em [Actions](https://github.com/Maristelacosta-jpg/atlas-dashboard/actions).
 
 ## Estrutura
 
@@ -34,7 +34,7 @@ Em **Settings → Pages → Build and deployment → Source**, selecione **GitHu
 
 ## Verificação local
 
-Com Node.js instalado, execute `node test.js` nesta pasta.
+Com Node.js instalado, execute `node test.js` e `node test-pwa.js` nesta pasta.
 
 Os dados são gerados de forma determinística em `app.js`. O período de 3 ou 6 meses corresponde aos meses finais da série de 2025. Para integrar dados reais, substitua a geração de `records` mantendo os campos m, region, cat, channel, orders, revenue, target e profit.
 
