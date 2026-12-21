@@ -28,14 +28,16 @@ jobs:
           node --check app.js
           node --check pwa.js
           node --check sw.js
+          node --check csv-import.js
           node test.js
           node test-pwa.js
+          node test-csv.js
       - name: Configurar Pages
         uses: actions/configure-pages@v5
       - name: Preparar site
         run: |
           mkdir -p _site
-          cp index.html style.css app.js pwa.js sw.js manifest.webmanifest _site/
+          cp index.html style.css app.js pwa.js sw.js csv-import.js manifest.webmanifest _site/
           cp -R icons _site/
           sed -i "s/__BUILD_ID__/${GITHUB_SHA}/g" _site/sw.js
       - name: Enviar site

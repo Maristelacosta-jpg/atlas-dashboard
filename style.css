@@ -6,3 +6,5 @@
 
 
 .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.connection{padding:10px 16px;text-align:center;background:var(--soft);color:var(--ink);font-size:13px}.connection[hidden]{display:none}dialog{max-width:min(420px,calc(100vw - 32px));border:1px solid var(--border);border-radius:16px;background:var(--surface);color:var(--ink);padding:22px;box-shadow:var(--shadow)}dialog::backdrop{background:#18263a66}dialog p{font-size:14px;line-height:1.6;margin-bottom:18px}dialog form{text-align:right}
+
+.source-label{margin:0 0 12px}.file-label{display:grid;gap:8px;margin:16px 0;font-weight:600}.file-label input{max-width:100%;font:inherit}#csv-error{color:#c43c46;margin:8px 0 14px}#csv-dialog .actions{justify-content:flex-end}

@@ -23,10 +23,12 @@
     <div class="actions"><button id="install-app">↓ Instalar app</button><button id="export" class="primary">↓ Exportar CSV</button></div>
   </section>
   <section class="filters" aria-label="Filtros">
+    <button id="import-open" class="primary">↑ Importar CSV</button>
     <label>Período <select id="period"><option value="12">Últimos 12 meses</option><option value="6">Últimos 6 meses</option><option value="3">Últimos 3 meses</option></select></label>
     <label>Região <select id="region"><option value="all">Todas as regiões</option><option>Sudeste</option><option>Sul</option><option>Nordeste</option><option>Centro-Oeste</option><option>Norte</option></select></label>
     <button id="reset">↺ Limpar filtros</button>
   </section>
+  <div id="data-source" class="sub source-label" role="status">Fonte: dados demonstrativos</div>
   <section id="kpis" class="kpis" aria-label="Indicadores"></section>
   <section class="grid">
     <article class="card wide"><div class="cardhead"><div><span class="tag">EVOLUÇÃO</span><h2>Receita ao longo do tempo</h2></div><span class="legend"><i style="--c:var(--accent)"></i> Receita <i style="--c:var(--mutedline)"></i> Meta</span></div><div id="trend" class="plot"></div></article>
@@ -42,7 +44,16 @@
   <footer>Atlas Analytics · Projeto demonstrativo · Valores fictícios em reais (BRL)</footer>
 </main>
 <div id="tip" role="tooltip" hidden></div>
+<dialog id="csv-dialog" aria-labelledby="csv-title">
+  <h2 id="csv-title">Importar vendas</h2>
+  <p>Escolha o CSV detalhado do Atlas. Os dados são processados neste navegador e voltam ao exemplo ao recarregar a página.</p>
+  <p class="sub">Colunas necessárias: Data, Região, Categoria, Canal, Pedidos, Receita (R$), Meta (R$) e Lucro (R$). Use datas de um único ano.</p>
+  <label class="file-label">Arquivo CSV <input id="csv-file" type="file" accept=".csv,text/csv"></label>
+  <p id="csv-error" role="alert" hidden></p>
+  <div class="actions"><button id="csv-restore">Restaurar exemplo</button><button id="csv-close">Fechar</button></div>
+</dialog>
 <dialog id="install-help" aria-labelledby="install-title"><h2 id="install-title">Instalar Atlas</h2><p>No Android ou computador, abra o menu do navegador e procure “Instalar aplicativo”. No iPhone ou iPad, abra no Safari, toque em Compartilhar e escolha “Adicionar à Tela de Início”.</p><form method="dialog"><button class="primary">Entendi</button></form></dialog>
 <script src="app.js"></script>
+<script src="csv-import.js"></script>
 <script src="pwa.js"></script>
 </body></html>

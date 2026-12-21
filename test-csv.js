@@ -1,0 +1,15 @@
+'use strict';
+const assert = require('node:assert/strict');
+const { parseAtlasCsv } = require('./csv-import.js');
+const header = 'Data;Região;Categoria;Canal;Pedidos;Receita (R$);Meta (R$);Lucro (R$)';
+const parsed = parseAtlasCsv('\ufeff' + header + '\r\n2025-01-01;Sul;Casa;Loja física;10;1.234,56;1200,00;-20,50\r\n02/02/2025;Norte;Moda;Online;2;500;400;100');
+assert.equal(parsed.year, 2025);
+assert.equal(parsed.records.length, 2);
+assert.equal(parsed.records[0].revenue, 1234.56);
+assert.equal(parsed.records[0].profit, -20.5);
+assert.equal(parsed.records[1].m, 1);
+assert.throws(() => parseAtlasCsv(header + '\n2025-02-30;Sul;Casa;Online;1;10;10;1'));
+assert.throws(() => parseAtlasCsv(header + '\n2025-01-01;Sul;Casa;Online;1;10;10;1\n2026-01-01;Sul;Casa;Online;1;10;10;1'));
+assert.throws(() => parseAtlasCsv(header + '\n2025-01-01;Sul;Casa;Online;0;10;10;1'));
+assert.throws(() => parseAtlasCsv('Mês;Receita\nJan;10'));
+console.log('OK: importação CSV.');

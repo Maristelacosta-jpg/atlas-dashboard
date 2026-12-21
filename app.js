@@ -4,8 +4,9 @@ const months=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov',
 const regions=['Sudeste','Sul','Nordeste','Centro-Oeste','Norte'];
 const cats=['Eletrônicos','Casa','Moda','Esportes'];
 const channels=['E-commerce','Loja física','Marketplace'];
-const colors=['#3864dd','#13a58b','#e9a23b','#9464d7','#e36e81'];
+const colors=['#3864dd','#13a58b','#e9a23b','#9464d7','#e36e81','#547b9d','#7d9950','#c46e45'];
 const weights=[.39,.24,.17,.12,.08], catW=[.38,.28,.21,.13], chanW=[.52,.30,.18];
+let dataYear=2025;
 const records=[];
 for(let m=0;m<12;m++) for(let r=0;r<5;r++) for(let c=0;c<4;c++) for(let h=0;h<3;h++){
   const season=[.83,.86,.91,.88,1,1.04,.96,1.08,1.11,1.15,1.40,1.31][m];
@@ -50,14 +51,18 @@ function trend(a,ms){
 function donut(a){
  const total=a.reduce((s,r)=>s+r.revenue,0);let offset=0;
  let circles='<circle cx="90" cy="90" r="66" fill="none" stroke="var(--grid)" stroke-width="24"/>';
- a.forEach((r,i)=>{let len=r.revenue/total*414.69;circles+='<circle cx="90" cy="90" r="66" fill="none" stroke="'+colors[i]+'" stroke-width="24" stroke-dasharray="'+len+' '+(414.69-len)+'" stroke-dashoffset="'+(-offset)+'" transform="rotate(-90 90 90)"'+tip(r.label+' · '+money(r.revenue))+'/>';offset+=len});
+ a.forEach((r,i)=>{let len=r.revenue/total*414.69;circles+='<circle cx="90" cy="90" r="66" fill="none" stroke="'+colors[i%colors.length]+'" stroke-width="24" stroke-dasharray="'+len+' '+(414.69-len)+'" stroke-dashoffset="'+(-offset)+'" transform="rotate(-90 90 90)"'+tip(r.label+' · '+money(r.revenue))+'/>';offset+=len});
  circles+='<text x="90" y="87" text-anchor="middle" style="font-size:17px;font-weight:700;fill:var(--ink)">'+compact(total)+'</text>'+txt(90,104,'Receita');
- $('donut').innerHTML='<div class="donutwrap">'+svg(180,180,circles,'Receita por categoria')+'<div class="keys">'+a.map((r,i)=>'<div class="key"><i style="--c:'+colors[i]+'"></i>'+r.label+'<b>'+pct(r.revenue/total)+'</b></div>').join('')+'</div></div>';
+ $('donut').innerHTML='<div class="donutwrap">'+svg(180,180,circles,'Receita por categoria')+'<div class="keys">'+a.map((r,i)=>'<div class="key"><i style="--c:'+colors[i%colors.length]+'"></i>'+r.label+'<b>'+pct(r.revenue/total)+'</b></div>').join('')+'</div></div>';
 }
 function horizontal(id,a,key,format,max){
- const w=410,h=210,L=102,R=60,row=36,W=w-L-R;
+ const w=410,L=102,R=60,row=36,W=w-L-R;
+ const min=Math.min(0,...a.map(r=>r[key])),scale=v=>L+W*(v-min)/(max-min),zero=scale(0);
  let s='';
- a.forEach((r,i)=>{const y=10+i*row,v=r[key];s+=txt(L-8,y+17,r.label,'end')+'<rect x="'+L+'" y="'+y+'" width="'+W+'" height="23" rx="5" fill="var(--grid)"/><rect x="'+L+'" y="'+y+'" width="'+Math.max(0,W*v/max)+'" height="23" rx="5" fill="'+colors[i%5]+'"'+tip(r.label+' · '+format(v))+'/>'+txt(L+W*v/max+5,y+16,format(v),'start')});
+ a.forEach((r,i)=>{
+  const y=10+i*row,v=r[key],end=scale(v),left=Math.min(zero,end);
+  s+=txt(L-8,y+17,r.label,'end')+'<rect x="'+L+'" y="'+y+'" width="'+W+'" height="23" rx="5" fill="var(--grid)"/><rect x="'+left+'" y="'+y+'" width="'+Math.max(0,Math.abs(end-zero))+'" height="23" rx="5" fill="'+colors[i%colors.length]+'"'+tip(r.label+' · '+format(v))+'/>'+txt(Math.max(L+3,end+5),y+16,format(v),'start');
+ });
  $(id).innerHTML=svg(w,Math.max(50,a.length*row+8),s,id);
 }
 function bars(a,ms){
@@ -76,14 +81,15 @@ function scatter(a,ms){
  s+=txt(L+W/2,h-2,'Pedidos');$('scatter').innerHTML=svg(w,h,s,'Relação entre pedidos e ticket médio em reais');
 }
 function heat(a,ms){
- const w=720,h=175,L=94,T=8,step=(w-L-8)/ms.length,rh=33;
+ const w=720,h=35+cats.length*33,L=94,T=8,step=(w-L-8)/ms.length,rh=33;
  let max=Math.max(...a.flat().map(r=>r.revenue)),s='';
  a.forEach((row,j)=>{s+=txt(L-8,T+j*rh+20,cats[j],'end');row.forEach((r,i)=>{let x=L+i*step,y=T+j*rh;s+='<rect x="'+(x+2)+'" y="'+y+'" width="'+(step-4)+'" height="27" rx="4" fill="#3864dd" fill-opacity="'+(.12+.88*r.revenue/max)+'"'+tip(cats[j]+' · '+months[ms[i]]+' · '+money(r.revenue))+'/>'})});
  ms.forEach((m,i)=>s+=txt(L+step*(i+.5),h-8,months[m]));
  $('heat').innerHTML=svg(w,h,s,'Mapa de calor da receita por categoria e mês');
 }
 function render(){
- const n=Number($('period').value),reg=$('region').value,ms=Array.from({length:n},(_,i)=>12-n+i);
+ const n=Number($('period').value),reg=$('region').value;
+ const ms=[...new Set(records.filter(r=>reg==='all'||r.region===reg).map(r=>r.m))].sort((a,b)=>a-b).slice(-n);
  const a=records.filter(r=>ms.includes(r.m)&&(reg==='all'||r.region===reg));
  const total=sum(a),monthly=group(a,'m',ms),byCat=group(a,'cat',cats),byReg=group(a,'region',regions),byChan=group(a,'channel',channels);
  $('kpis').innerHTML=[['Receita total',money(total.revenue),'No período selecionado'],['Pedidos',num(total.orders),'Quantidade de pedidos'],['Ticket médio',money(total.revenue/total.orders),'Receita por pedido'],['Meta atingida',pct(total.revenue/total.target),'Meta '+money(total.target)]].map(([l,v,d])=>'<div class="kpi"><div class="label">'+l+'</div><div class="value">'+v+'</div><div class="sub">'+d+'</div></div>').join('');
@@ -91,11 +97,11 @@ function render(){
  const activeReg=reg==='all'?byReg:byReg.filter(r=>r.label===reg);
  horizontal('regions',activeReg,'revenue',compact,Math.max(...activeReg.map(r=>r.revenue))*1.12);
  bars(monthly,ms);
- horizontal('margin',byCat.map(r=>({...r,margin:r.profit/r.revenue})),'margin',pct,.45);
- horizontal('channels',byChan.map(r=>({...r,share:r.revenue/total.revenue})),'share',pct,.65);
+ horizontal('margin',byCat.map(r=>({...r,margin:r.revenue?r.profit/r.revenue:0})),'margin',pct,Math.max(.45,...byCat.map(r=>r.revenue?r.profit/r.revenue:0)));
+ horizontal('channels',byChan.map(r=>({...r,share:r.revenue/total.revenue})),'share',pct,Math.max(.65,...byChan.map(r=>r.revenue/total.revenue)));
  scatter(monthly,ms);
  heat(cats.map(c=>group(a.filter(r=>r.cat===c),'m',ms)),ms);
- $('rows').innerHTML=monthly.map((r,i)=>'<tr><td>'+months[ms[i]]+' 2025</td><td>'+money(r.revenue)+'</td><td>'+money(r.target)+'</td><td>'+num(r.orders)+'</td><td>'+money(r.revenue/r.orders)+'</td><td><span class="badge">'+pct(r.revenue/r.target)+'</span></td></tr>').join('');
+ $('rows').innerHTML=monthly.map((r,i)=>'<tr><td>'+months[ms[i]]+' '+dataYear+'</td><td>'+money(r.revenue)+'</td><td>'+money(r.target)+'</td><td>'+num(r.orders)+'</td><td>'+money(r.revenue/r.orders)+'</td><td><span class="badge">'+pct(r.revenue/r.target)+'</span></td></tr>').join('');
  return {monthly,ms};
 }
 $('period').addEventListener('change',render);$('region').addEventListener('change',render);
@@ -104,7 +110,7 @@ $('theme').onclick=()=>{const dark=document.documentElement.dataset.theme==='dar
 try{document.documentElement.dataset.theme=localStorage.getItem('atlas-theme')||'light'}catch(e){}
 $('export').onclick=()=>{
  const {monthly,ms}=render();
- const csv='Mês;Receita;Meta;Pedidos;Ticket médio\n'+monthly.map((r,i)=>[months[ms[i]]+' 2025',r.revenue,r.target,r.orders,(r.revenue/r.orders).toFixed(2)].join(';')).join('\n');
+ const csv='Mês;Receita;Meta;Pedidos;Ticket médio\n'+monthly.map((r,i)=>[months[ms[i]]+' '+dataYear,r.revenue,r.target,r.orders,(r.revenue/r.orders).toFixed(2)].join(';')).join('\n');
  const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='atlas-vendas.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 const tipEl=$('tip');

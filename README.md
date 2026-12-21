@@ -45,3 +45,11 @@ O Atlas também funciona como aplicativo web instalável (PWA). Abra o site publ
 Após a primeira visita online e a ativação do service worker, os gráficos e dados demonstrativos ficam disponíveis offline. Cada publicação atualiza a versão do cache. Para testar os arquivos do aplicativo, execute `node test-pwa.js`.
 
 Os arquivos `manifest.webmanifest`, `pwa.js`, `sw.js` e `icons/` definem a instalação e o funcionamento offline. Para testar offline localmente, sirva a pasta em `localhost`.
+
+## Importar vendas
+
+No painel, selecione **Importar CSV** e escolha o arquivo. São aceitas as colunas Data, Região, Categoria, Canal, Pedidos, Receita (R$), Meta (R$) e Lucro (R$). Use datas AAAA-MM-DD ou DD/MM/AAAA de um único ano, até 5 MB e 50.000 linhas. Pedidos, receita e meta devem ser positivos. O painel aceita até 8 regiões, 8 categorias e 5 canais.
+
+A leitura ocorre no navegador. Ao recarregar a página, o exemplo demonstrativo volta a ser exibido. Use **Restaurar exemplo** na janela de importação para voltar antes disso. A exportação do painel gera um resumo mensal, com colunas diferentes das usadas na importação.
+
+Para verificar o leitor CSV, execute `node test-csv.js`.

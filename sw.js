@@ -4,7 +4,7 @@ const PREFIX = 'atlas-pwa-' + new URL(self.registration.scope).pathname + '-';
 const CACHE = PREFIX + '__BUILD_ID__';
 const ASSETS = [
   './', './index.html', './style.css', './app.js', './pwa.js',
-  './manifest.webmanifest', './icons/atlas-192.png',
+  './csv-import.js', './manifest.webmanifest', './icons/atlas-192.png',
   './icons/atlas-512.png', './icons/apple-touch.png'
 ];
 self.addEventListener('install', event => {
