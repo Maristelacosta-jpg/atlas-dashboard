@@ -26,13 +26,18 @@ jobs:
       - name: Verificar JavaScript e gráficos
         run: |
           node --check app.js
+          node --check pwa.js
+          node --check sw.js
           node test.js
+          node test-pwa.js
       - name: Configurar Pages
         uses: actions/configure-pages@v5
       - name: Preparar site
         run: |
           mkdir -p _site
-          cp index.html style.css app.js _site/
+          cp index.html style.css app.js pwa.js sw.js manifest.webmanifest _site/
+          cp -R icons _site/
+          sed -i "s/__BUILD_ID__/${GITHUB_SHA}/g" _site/sw.js
       - name: Enviar site
         uses: actions/upload-pages-artifact@v4
         with:

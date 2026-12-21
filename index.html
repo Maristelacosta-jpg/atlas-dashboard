@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#3864dd">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch.png">
 <title>Atlas Analytics · Painel de vendas</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -12,11 +15,12 @@
   <span class="live"><i></i> Dados demonstrativos</span>
   <button id="theme" title="Alternar tema" aria-label="Alternar tema">◐</button>
 </header>
+<div id="connection-status" class="connection" role="status" hidden>Sem conexão · Os gráficos salvos continuam disponíveis.</div>
 <main>
   <div class="eyebrow">VISÃO GERAL / COMERCIAL</div>
   <section class="intro">
     <div><h1>Painel de vendas</h1><p>Explore o desempenho comercial em uma única visão.</p></div>
-    <button id="export" class="primary">↓ Exportar CSV</button>
+    <div class="actions"><button id="install-app">↓ Instalar app</button><button id="export" class="primary">↓ Exportar CSV</button></div>
   </section>
   <section class="filters" aria-label="Filtros">
     <label>Período <select id="period"><option value="12">Últimos 12 meses</option><option value="6">Últimos 6 meses</option><option value="3">Últimos 3 meses</option></select></label>
@@ -38,5 +42,7 @@
   <footer>Atlas Analytics · Projeto demonstrativo · Valores fictícios em reais (BRL)</footer>
 </main>
 <div id="tip" role="tooltip" hidden></div>
+<dialog id="install-help" aria-labelledby="install-title"><h2 id="install-title">Instalar Atlas</h2><p>No Android ou computador, abra o menu do navegador e procure “Instalar aplicativo”. No iPhone ou iPad, abra no Safari, toque em Compartilhar e escolha “Adicionar à Tela de Início”.</p><form method="dialog"><button class="primary">Entendi</button></form></dialog>
 <script src="app.js"></script>
+<script src="pwa.js"></script>
 </body></html>

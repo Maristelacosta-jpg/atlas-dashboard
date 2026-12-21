@@ -37,3 +37,11 @@ Em **Settings → Pages → Build and deployment → Source**, selecione **GitHu
 Com Node.js instalado, execute `node test.js` nesta pasta.
 
 Os dados são gerados de forma determinística em `app.js`. O período de 3 ou 6 meses corresponde aos meses finais da série de 2025. Para integrar dados reais, substitua a geração de `records` mantendo os campos m, region, cat, channel, orders, revenue, target e profit.
+
+## Aplicativo instalável
+
+O Atlas também funciona como aplicativo web instalável (PWA). Abra o site publicado em HTTPS e use **Instalar app**. No iPhone ou iPad, use **Compartilhar → Adicionar à Tela de Início** no Safari.
+
+Após a primeira visita online e a ativação do service worker, os gráficos e dados demonstrativos ficam disponíveis offline. Cada publicação atualiza a versão do cache. Para testar os arquivos do aplicativo, execute `node test-pwa.js`.
+
+Os arquivos `manifest.webmanifest`, `pwa.js`, `sw.js` e `icons/` definem a instalação e o funcionamento offline. Para testar offline localmente, sirva a pasta em `localhost`.
